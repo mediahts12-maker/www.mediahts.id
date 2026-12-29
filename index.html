@@ -1,512 +1,939 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Healing Talks Foundation - Mengubah Luka Menjadi Kekuatan.">
-<title>Healing Talks Foundation | HTS</title>
-<style>
-:root {
-  --navy:#101d38;
-  --gold:#d8b66a;
-  --white:#fff;
-  --light:#f5f6f9;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;color:#20283a;line-height:1.6}
-header{background:var(--navy);color:white;padding:18px 7%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:15px}
-.brand{font-size:19px;font-weight:bold;letter-spacing:1px}
-.brand span{color:var(--gold)}
-nav{display:flex;gap:20px;flex-wrap:wrap}
-nav a{color:white;text-decoration:none;font-size:14px}
-nav a:hover{color:var(--gold)}
-.hero{background:linear-gradient(120deg,#101d38,#233d65);color:white;padding:100px 8%;text-align:center}
-.hero small{color:var(--gold);letter-spacing:3px}
-.hero h1{font-size:clamp(32px,5vw,55px);margin:18px 0}
-.hero h2{color:var(--gold);font-size:21px;font-weight:normal}
-.hero p{max-width:650px;margin:18px auto;color:#e4e8f0}
-.btn{display:inline-block;background:var(--gold);color:#101d38;padding:12px 24px;border-radius:7px;text-decoration:none;font-weight:bold;margin-top:15px}
-section{padding:65px 8%}
-.section-title{text-align:center;color:var(--navy);font-size:29px;margin-bottom:12px}
-.subtitle{text-align:center;color:#697386;margin-bottom:35px}
-.about{text-align:center;max-width:800px;margin:auto}
-.values{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px;margin-top:30px}
-.value,.program{background:white;padding:25px;border-radius:12px;box-shadow:0 4px 20px #14213b12}
-.value h3,.program h3{color:var(--navy);margin-bottom:8px}
-.programs{background:var(--light)}
-footer{background:var(--navy);color:white;text-align:center;padding:35px 15px}
-footer span{color:var(--gold)}
-@media(max-width:600px){
- header{justify-content:center;text-align:center}
- nav{justify-content:center;gap:12px}
- .hero{padding:75px 6%}
- section{padding:50px 6%}
-}
-</style>
-</head>
-<body>
-<header>
-  <div class="brand">
-  <img src="WhatsApp%20Image%202026-08-31%20at%2018.43.01.jpeg"
-       alt="Logo Healing Talks Foundation"
-       style="height:65px;width:65px;object-fit:contain;vertical-align:middle;">
-  <span>HEALING TALKS FOUNDATION</span>
-</div>
-  <nav>
-    <a href="#beranda">Beranda</a>
-    <a href="#tentang">Tentang</a>
-    <a href="#program">Program</a>
-    <a href="#kontak">Kontak</a>
-  </nav>
-</header>
-
-<main>
-  
-<section id="pendaftaran" class="registration">
-  <div class="container">
-    <h2>Pendaftaran HTS</h2>
-    <p>
-      Mari belajar, bertumbuh, bergerak, dan berdampak
-      bersama Healing Talks Foundation.
-    </p>
-
-    <form id="formPendaftaran">
-      <label for="nama">Nama Lengkap</label>
-      <input type="text" id="nama" name="nama"
-        placeholder="Masukkan nama lengkap" required>
-
-      <label for="email">Email</label>
-      <input type="email" id="email" name="email"
-        placeholder="Masukkan email aktif" required>
-
-      <label for="whatsapp">Nomor WhatsApp</label>
-      <input type="tel" id="whatsapp" name="whatsapp"
-        placeholder="Masukkan nomor WhatsApp" required>
-
-      <label for="program">Pilih Program HTS</label>
-      <select id="program" name="program" required>
-        <option value="">-- Pilih Program --</option>
-        <option value="Fata Quran Academy">Fata Quran Academy</option>
-        <option value="Sharing Time">Sharing Time</option>
-        <option value="Kelas Bener Bareng">Kelas Bener Bareng</option>
-        <option value="Public Speaking">Public Speaking</option>
-        <option value="Youth Development">Youth Development</option>
-        <option value="Social Movement">Social Movement</option>
-        <option value="Volunteer HTS">Volunteer HTS</option>
-      </select>
-
-      <div id="keteranganProgram">
-        <p>Pilih program untuk melihat keterangan pendaftaran.</p>
-      </div>
-
-      <label for="alasan">Alasan Bergabung</label>
-      <textarea id="alasan" name="alasan"
-        placeholder="Ceritakan alasan kamu ingin bergabung"
-        required></textarea>
-
-      <button type="submit">Kirim Pendaftaran</button>
-      <p id="statusPendaftaran"></p>
-    </form>
-  </div>
-</section>
-
-<style>
-.registration {
-  padding: 60px 20px;
-  background: #f5f6fa;
-  color: #17233f;
-}
-.registration .container {
-  max-width: 700px;
-  margin: auto;
-}
-.registration h2 {
-  text-align: center;
-  color: #14213d;
-}
-.registration form {
-  display: grid;
-  gap: 12px;
-  margin-top: 25px;
-}
-.registration input,
-.registration select,
-.registration textarea {
-  width: 100%;
-  padding: 13px;
-  border: 1px solid #d5d9e2;
-  border-radius: 8px;
-  font: inherit;
-  box-sizing: border-box;
-}
-.registration textarea {
-  min-height: 110px;
-}
-.registration button {
-  padding: 14px;
-  background: #14213d;
-  color: white;
-  border: 0;
-  border-radius: 8px;
-  cursor: pointer;
-}
-#keteranganProgram {
-  padding: 12px;
-  background: #fff;
-  border-left: 3px solid #c5a45b;
-  border-radius: 5px;
-}
-</style>
-
+<meta name="theme-color" content="#071426">
+<meta name="description" content="Healing Talks Foundation - Wadah pengembangan, pemberdayaan, dan kolaborasi generasi muda.">
+<title>Healing Talks Foundation | Official Website</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg:#071426;
+  --bg2:#0b1d35;
+  --panel:#102743;
+  --blue:#247cff;
+  --cyan:#46c8ff;
+  --white:#f4f8ff;
+  --muted:#a5b5ca;
+  --gold:#e6c77b;
+  --line:rgba(255,255,255,.1);
+}
+
+* {box-sizing:border-box;scroll-behavior:smooth}
+
+body {
+  margin:0;
+  font-family:'DM Sans',sans-serif;
+  background:var(--bg);
+  color:var(--white);
+  line-height:1.7;
+}
+
+a {text-decoration:none;color:inherit}
+button,input,select,textarea {font:inherit}
+
+.container {
+  width:min(1140px,90%);
+  margin:auto;
+}
+
+nav {
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:rgba(7,20,38,.92);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--line);
+}
+
+.nav-inner {
+  min-height:76px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-weight:800;
+  letter-spacing:.5px;
+}
+
+.brand-mark {
+  width:43px;
+  height:43px;
+  border-radius:13px;
+  background:linear-gradient(135deg,#267cff,#49caff);
+  display:grid;
+  place-items:center;
+  font-size:17px;
+  color:white;
+  box-shadow:0 0 25px rgba(36,124,255,.3);
+}
+
+.brand small {
+  display:block;
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:2px;
+  font-weight:500;
+}
+
+.nav-links {
+  display:flex;
+  align-items:center;
+  gap:25px;
+  font-size:13px;
+  color:#c6d3e4;
+}
+
+.nav-links a:hover {color:var(--cyan)}
+
+.nav-cta,.btn {
+  display:inline-flex;
+  justify-content:center;
+  align-items:center;
+  padding:12px 20px;
+  border-radius:9px;
+  background:linear-gradient(120deg,#247cff,#35baff);
+  color:white;
+  font-weight:700;
+  font-size:13px;
+  border:0;
+  cursor:pointer;
+  transition:.25s;
+}
+
+.nav-cta:hover,.btn:hover {
+  transform:translateY(-2px);
+  box-shadow:0 10px 30px rgba(36,124,255,.25);
+}
+
+.btn-outline {
+  background:transparent;
+  border:1px solid rgba(255,255,255,.25);
+}
+
+.menu-btn {
+  display:none;
+  color:white;
+  background:none;
+  border:0;
+  font-size:26px;
+  cursor:pointer;
+}
+
+.hero {
+  min-height:680px;
+  display:flex;
+  align-items:center;
+  position:relative;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 80% 45%,rgba(27,112,255,.22),transparent 42%),
+    radial-gradient(ellipse at 20% 90%,rgba(0,190,255,.10),transparent 38%),
+    linear-gradient(120deg,#071426,#0b1e38);
+}
+
+.hero:after {
+  content:"";
+  position:absolute;
+  width:500px;
+  height:500px;
+  border:1px solid rgba(76,160,255,.13);
+  border-radius:50%;
+  right:-150px;
+  top:70px;
+  box-shadow:0 0 0 55px rgba(76,160,255,.025),
+             0 0 0 110px rgba(76,160,255,.02);
+}
+
+.hero-content {
+  max-width:760px;
+  position:relative;
+  z-index:2;
+  padding:95px 0;
+}
+
+.eyebrow {
+  color:var(--cyan);
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  margin-bottom:20px;
+}
+
+.hero h1 {
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:clamp(38px,6vw,70px);
+  line-height:1.12;
+  margin:0 0 24px;
+  letter-spacing:-2px;
+}
+
+.hero h1 span {
+  background:linear-gradient(90deg,#fff,#54bfff);
+  -webkit-background-clip:text;
+  color:transparent;
+}
+
+.hero p {
+  max-width:600px;
+  color:#b5c5d9;
+  font-size:16px;
+  margin-bottom:32px;
+}
+
+.hero-actions {
+  display:flex;
+  gap:13px;
+  flex-wrap:wrap;
+}
+
+.section {
+  padding:95px 0;
+}
+
+.section-alt {background:#0a1b30}
+
+.section-heading {
+  max-width:680px;
+  margin-bottom:45px;
+}
+
+.section-heading.center {
+  text-align:center;
+  margin-left:auto;
+  margin-right:auto;
+}
+
+.section-heading h2 {
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:clamp(29px,4vw,43px);
+  line-height:1.2;
+  margin:10px 0 17px;
+}
+
+.section-heading p {
+  color:var(--muted);
+  margin:0;
+}
+
+.kicker {
+  color:var(--cyan);
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:3px;
+}
+
+.about-grid {
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  gap:55px;
+  align-items:center;
+}
+
+.about-copy p {color:var(--muted)}
+
+.highlight {
+  border-left:3px solid var(--cyan);
+  padding:14px 20px;
+  background:rgba(38,124,255,.08);
+  color:#dceaff;
+  border-radius:0 10px 10px 0;
+  margin-top:25px;
+}
+
+.visual-card {
+  min-height:340px;
+  border:1px solid rgba(83,163,255,.25);
+  border-radius:22px;
+  background:
+    radial-gradient(circle at 50% 40%,rgba(38,124,255,.35),transparent 50%),
+    linear-gradient(145deg,#102e50,#09172a);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:30px;
+}
+
+.visual-card strong {
+  display:block;
+  font-size:46px;
+  font-family:'Plus Jakarta Sans',sans-serif;
+  letter-spacing:2px;
+}
+
+.visual-card span {
+  color:var(--cyan);
+  letter-spacing:3px;
+  font-size:11px;
+}
+
+.cards {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+
+.card {
+  padding:27px;
+  border-radius:16px;
+  background:linear-gradient(145deg,#112a48,#0c2038);
+  border:1px solid var(--line);
+  transition:.3s;
+}
+
+.card:hover {
+  transform:translateY(-5px);
+  border-color:rgba(70,200,255,.5);
+}
+
+.card-icon {
+  width:48px;
+  height:48px;
+  border-radius:13px;
+  display:grid;
+  place-items:center;
+  background:rgba(36,124,255,.15);
+  color:var(--cyan);
+  font-size:22px;
+  margin-bottom:18px;
+}
+
+.card h3 {margin:0 0 10px;font-size:18px}
+.card p {margin:0;color:var(--muted);font-size:14px}
+
+.community {
+  background:
+    radial-gradient(ellipse at 85% 50%,rgba(34,119,255,.18),transparent 45%),
+    #09182c;
+}
+
+.community-panel {
+  border:1px solid rgba(71,160,255,.25);
+  border-radius:22px;
+  padding:45px;
+  background:linear-gradient(120deg,rgba(20,53,88,.9),rgba(10,28,49,.95));
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:40px;
+  align-items:center;
+}
+
+.community-logo {
+  font-size:70px;
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-weight:800;
+  letter-spacing:8px;
+  color:#fff;
+  text-shadow:0 0 35px rgba(58,160,255,.5);
+}
+
+.community-panel p {color:var(--muted)}
+
+.tagline {
+  color:var(--gold);
+  font-weight:700;
+  font-size:15px;
+  letter-spacing:.5px;
+}
+
+.steps {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+
+.step {
+  padding:22px;
+  border:1px solid var(--line);
+  border-radius:13px;
+  background:rgba(255,255,255,.025);
+}
+
+.step b {
+  color:var(--cyan);
+  font-size:13px;
+  letter-spacing:2px;
+}
+
+.step h3 {font-size:17px;margin:10px 0}
+.step p {color:var(--muted);font-size:13px;margin:0}
+
+.registration {
+  display:grid;
+  grid-template-columns:.8fr 1.2fr;
+  gap:50px;
+  align-items:start;
+}
+
+.registration-info p {color:var(--muted)}
+.registration-info h2 {
+  font-size:38px;
+  line-height:1.2;
+}
+
+.form-card {
+  padding:32px;
+  border:1px solid var(--line);
+  border-radius:18px;
+  background:#10233c;
+}
+
+.form-card h3 {margin-top:0}
+
+.form-group {margin-bottom:17px}
+
+.form-group label {
+  display:block;
+  font-size:13px;
+  margin-bottom:7px;
+  color:#dce8f8;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width:100%;
+  border:1px solid rgba(255,255,255,.14);
+  background:#091a2e;
+  border-radius:9px;
+  padding:13px;
+  color:white;
+  outline:none;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color:var(--cyan);
+}
+
+.form-group select option {background:#091a2e}
+.form-group textarea {min-height:100px;resize:vertical}
+
+.form-card .btn {width:100%}
+
+#formMessage {
+  margin-top:15px;
+  font-size:13px;
+  color:var(--cyan);
+}
+
+footer {
+  padding:55px 0 25px;
+  background:#050f1e;
+  border-top:1px solid var(--line);
+}
+
+.footer-grid {
+  display:grid;
+  grid-template-columns:1.5fr 1fr 1fr;
+  gap:35px;
+  padding-bottom:35px;
+}
+
+footer p,footer a {
+  color:var(--muted);
+  font-size:13px;
+}
+
+footer h4 {margin-top:0}
+footer a {display:block;margin:9px 0}
+footer a:hover {color:var(--cyan)}
+
+.copyright {
+  padding-top:20px;
+  border-top:1px solid var(--line);
+  color:#8294aa;
+  font-size:12px;
+  text-align:center;
+}
+
+@media(max-width:800px) {
+  .menu-btn {display:block}
+  .nav-links {
+    display:none;
+    position:absolute;
+    top:76px;
+    left:0;
+    right:0;
+    background:#091a2e;
+    padding:22px 5%;
+    flex-direction:column;
+    align-items:stretch;
+    gap:17px;
+    border-bottom:1px solid var(--line);
+  }
+  .nav-links.active {display:flex}
+  .nav-cta {text-align:center}
+  .about-grid,.community-panel,.registration {grid-template-columns:1fr}
+  .cards {grid-template-columns:repeat(2,1fr)}
+  .steps {grid-template-columns:1fr}
+  .footer-grid {grid-template-columns:1fr 1fr}
+  .hero {min-height:600px}
+}
+
+@media(max-width:520px) {
+  .cards {grid-template-columns:1fr}
+  .footer-grid {grid-template-columns:1fr}
+  .community-panel {padding:27px}
+  .form-card {padding:22px}
+  .hero h1 {letter-spacing:-1px}
+  .section {padding:70px 0}
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="container nav-inner">
+    <a href="#home" class="brand">
+      <div class="brand-mark">HT</div>
+      <div>
+        HEALING TALKS
+        <small>FOUNDATION</small>
+      </div>
+    </a>
+
+    <button class="menu-btn" id="menuBtn" aria-label="Buka menu">☰</button>
+
+    <div class="nav-links" id="navLinks">
+      <a href="#home">Beranda</a>
+      <a href="#yayasan">Tentang Yayasan</a>
+      <a href="#program">Program</a>
+      <a href="#hts">Komunitas HTS</a>
+      <a href="#daftar">Pendaftaran</a>
+      <a href="admin.html">Admin</a>
+      <a href="volunteer.html">Volunteer</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="home">
+  <div class="container">
+    <div class="hero-content">
+      <div class="eyebrow">Youth Development & Empowerment</div>
+
+      <h1>
+        Bertumbuh Bersama.<br>
+        <span>Berdampak Nyata.</span>
+      </h1>
+
+      <p>
+        Healing Talks Foundation hadir sebagai wadah pengembangan,
+        pemberdayaan, dan kolaborasi generasi muda untuk membangun
+        potensi diri serta menciptakan perubahan positif.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#yayasan" class="btn">Kenali Yayasan</a>
+        <a href="#daftar" class="btn btn-outline">Gabung Bersama Kami</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- TENTANG YAYASAN -->
+<section class="section" id="yayasan">
+  <div class="container about-grid">
+    <div class="about-copy">
+      <div class="kicker">TENTANG KAMI</div>
+      <div class="section-heading">
+        <h2>Membangun Generasi Muda yang Berdaya.</h2>
+      </div>
+
+      <p>
+        Healing Talks Foundation merupakan yayasan yang berfokus
+        pada pengembangan dan pemberdayaan generasi muda melalui
+        pendidikan, pengembangan kapasitas, kegiatan sosial,
+        serta ruang kolaborasi.
+      </p>
+
+      <p>
+        Kami percaya bahwa setiap anak muda memiliki potensi
+        untuk berkembang dan memberikan kontribusi positif
+        bagi lingkungan sekitarnya.
+      </p>
+
+      <div class="highlight">
+        Menjadi ruang untuk belajar, bertumbuh, berkolaborasi,
+        dan menghadirkan dampak yang bermakna.
+      </div>
+    </div>
+
+    <div class="visual-card">
+      <div>
+        <strong>HT FOUNDATION</strong>
+        <span>GROW • EMPOWER • IMPACT</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NILAI -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-heading center">
+      <div class="kicker">NILAI KAMI</div>
+      <h2>Bergerak dengan Tujuan.</h2>
+      <p>Nilai yang menjadi dasar dalam setiap langkah dan kegiatan yayasan.</p>
+    </div>
+
+    <div class="cards">
+      <article class="card">
+        <div class="card-icon">✦</div>
+        <h3>Pengembangan</h3>
+        <p>Mendorong generasi muda untuk mengenali potensi dan mengembangkan kapasitas diri.</p>
+      </article>
+
+      <article class="card">
+        <div class="card-icon">◎</div>
+        <h3>Pemberdayaan</h3>
+        <p>Membuka kesempatan bagi anak muda untuk belajar, berkarya, dan mengambil peran.</p>
+      </article>
+
+      <article class="card">
+        <div class="card-icon">↗</div>
+        <h3>Kolaborasi</h3>
+        <p>Membangun sinergi dan kepedulian untuk menciptakan dampak positif bersama.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAM YAYASAN -->
+<section class="section" id="program">
+  <div class="container">
+    <div class="section-heading">
+      <div class="kicker">PROGRAM YAYASAN</div>
+      <h2>Ruang untuk Bertumbuh.</h2>
+      <p>
+        Berbagai program dan kegiatan yang dikembangkan
+        untuk mendukung potensi generasi muda.
+      </p>
+    </div>
+
+    <div class="cards">
+      <article class="card">
+        <div class="card-icon">📖</div>
+        <h3>Fata Qur'an Academy</h3>
+        <p>Program pembelajaran Al-Qur'an dan pengembangan nilai-nilai keislaman.</p>
+      </article>
+
+      <article class="card">
+        <div class="card-icon">🎙</div>
+        <h3>Public Speaking</h3>
+        <p>Ruang belajar komunikasi, kepercayaan diri, dan kemampuan berbicara.</p>
+      </article>
+
+      <article class="card">
+        <div class="card-icon">🌱</div>
+        <h3>Youth Development</h3>
+        <p>Pengembangan karakter, kepemimpinan, dan kapasitas generasi muda.</p>
+      </article>
+
+      <article class="card">
+        <div class="card-icon">🤝</div>
+        <h3>Social Movement</h3>
+        <p>Kegiatan sosial dan gerakan kepedulian terhadap masyarakat.</p>
+      </article>
+
+      <article class="card">
+        <div class="card-icon">💡</div>
+        <h3>Sharing Time</h3>
+        <p>Ruang berbagi wawasan, pengalaman, dan pembelajaran bersama.</p>
+      </article>
+
+      <article class="card">
+        <div class="card-icon">✍</div>
+        <h3>Kelas Bener Bareng</h3>
+        <p>Ruang belajar dan peningkatan kemampuan melalui kegiatan edukatif.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- HTS SEBAGAI KOMUNITAS BINAAN -->
+<section class="section community" id="hts">
+  <div class="container">
+    <div class="section-heading">
+      <div class="kicker">KOMUNITAS BINAAN</div>
+      <h2>Kenali Komunitas HTS.</h2>
+      <p>
+        Salah satu komunitas yang tumbuh dan bergerak
+        di bawah naungan Healing Talks Foundation.
+      </p>
+    </div>
+
+    <div class="community-panel">
+      <div>
+        <div class="community-logo">HTS</div>
+        <div class="tagline">Mengubah Luka Menjadi Kekuatan.</div>
+      </div>
+
+      <div>
+        <h2>Ruang Bertumbuh dan Bergerak Bersama.</h2>
+        <p>
+          HTS merupakan komunitas binaan Healing Talks Foundation
+          yang menjadi ruang bagi anak muda untuk saling terhubung,
+          belajar, berbagi, berkarya, dan berkontribusi.
+        </p>
+        <p>
+          Sebagai bagian dari yayasan, HTS memiliki identitas,
+          aktivitas, dan kegiatan komunitas tersendiri yang
+          tetap selaras dengan arah dan nilai yayasan.
+        </p>
+        <a href="#daftar" class="btn">Bergabung dengan HTS</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STRUKTUR -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-heading center">
+      <div class="kicker">EKOSISTEM ORGANISASI</div>
+      <h2>Satu Naungan, Ruang Bertumbuh Bersama.</h2>
+      <p>Hubungan antara yayasan induk dan komunitas binaannya.</p>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <b>01 / INDUK</b>
+        <h3>Healing Talks Foundation</h3>
+        <p>Yayasan induk yang menaungi arah pengembangan dan pemberdayaan generasi muda.</p>
+      </div>
+
+      <div class="step">
+        <b>02 / KOMUNITAS</b>
+        <h3>HTS</h3>
+        <p>Komunitas binaan yang menjalankan aktivitas dan kegiatan kepemudaan.</p>
+      </div>
+
+      <div class="step">
+        <b>03 / KOLABORASI</b>
+        <h3>Volunteer & Relawan</h3>
+        <p>Individu yang ikut mengambil peran dalam mendukung kegiatan dan program.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PENDAFTARAN -->
+<section class="section" id="daftar">
+  <div class="container registration">
+    <div class="registration-info">
+      <div class="kicker">JADI BAGIAN DARI KAMI</div>
+      <h2>Setiap Langkah Bisa Membawa Perubahan.</h2>
+      <p>
+        Temukan ruang untuk belajar, mengembangkan diri,
+        dan berkontribusi melalui program maupun komunitas
+        di bawah naungan Healing Talks Foundation.
+      </p>
+      <p>
+        Isi formulir pendaftaran untuk menyampaikan
+        ketertarikanmu. Tim kami akan menindaklanjutinya.
+      </p>
+    </div>
+
+    <div class="form-card">
+      <h3>Formulir Pendaftaran</h3>
+
+      <form id="registrationForm">
+        <div class="form-group">
+          <label for="nama">Nama Lengkap</label>
+          <input id="nama" name="nama" type="text" required placeholder="Masukkan nama lengkap">
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" required placeholder="nama@email.com">
+        </div>
+
+        <div class="form-group">
+          <label for="whatsapp">Nomor WhatsApp</label>
+          <input id="whatsapp" name="whatsapp" type="tel" required placeholder="08xxxxxxxxxx">
+        </div>
+
+        <div class="form-group">
+          <label for="program">Pilihan Program / Komunitas</label>
+          <select id="program" name="program" required>
+            <option value="">Pilih tujuan pendaftaran</option>
+            <optgroup label="Program Healing Talks Foundation">
+              <option value="Fata Quran Academy">Fata Qur'an Academy</option>
+              <option value="Public Speaking">Public Speaking</option>
+              <option value="Youth Development">Youth Development</option>
+              <option value="Social Movement">Social Movement</option>
+              <option value="Sharing Time">Sharing Time</option>
+              <option value="Kelas Bener Bareng">Kelas Bener Bareng</option>
+            </optgroup>
+            <optgroup label="Komunitas Binaan">
+              <option value="Komunitas HTS">Komunitas HTS</option>
+            </optgroup>
+            <option value="Volunteer HTS">Volunteer HTS</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="alasan">Alasan Bergabung</label>
+          <textarea id="alasan" name="alasan" placeholder="Ceritakan alasan dan ketertarikanmu..."></textarea>
+        </div>
+
+        <button class="btn" type="submit" id="submitBtn">
+          Kirim Pendaftaran
+        </button>
+
+        <div id="formMessage" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="brand">
+          <div class="brand-mark">HT</div>
+          <div>
+            HEALING TALKS
+            <small>FOUNDATION</small>
+          </div>
+        </div>
+        <p>
+          Wadah pengembangan, pemberdayaan,
+          dan kolaborasi generasi muda.
+        </p>
+      </div>
+
+      <div>
+        <h4>Navigasi</h4>
+        <a href="#yayasan">Tentang Yayasan</a>
+        <a href="#program">Program</a>
+        <a href="#hts">Komunitas HTS</a>
+        <a href="#daftar">Pendaftaran</a>
+      </div>
+
+      <div>
+        <h4>Portal</h4>
+        <a href="admin.html">Admin Dashboard</a>
+        <a href="daftar-volunteer.html">Pendaftaran Volunteer</a>
+        <a href="volunteer.html">Volunteer Dashboard</a>
+      </div>
+    </div>
+
+    <div class="copyright">
+      © <span id="year"></span> Healing Talks Foundation. All Rights Reserved.
+    </div>
+  </div>
+</footer>
+
 <script>
+/* ===================================
+   SUPABASE CONFIGURATION
+=================================== */
+
 const SUPABASE_URL = "https://laahngaoctpslkwindfw.supabase.co";
 const SUPABASE_KEY = "sb_publishable_p1UevIMjRwZ7DXgF-FzsLg_9ffaZgMo";
 
-const db = window.supabase.createClient(
+const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_KEY
 );
 
-const pilihanProgram = document.getElementById("program");
-const keterangan = document.getElementById("keteranganProgram");
+/* ===================================
+   MOBILE NAVIGATION
+=================================== */
 
-const deskripsiProgram = {
-  "Fata Quran Academy": "Pendaftaran peserta pembelajaran Al-Qur'an.",
-  "Sharing Time": "Pendaftaran peserta kegiatan berbagi wawasan.",
-  "Kelas Bener Bareng": "Pendaftaran kelas pembelajaran.",
-  "Public Speaking": "Pendaftaran pelatihan komunikasi.",
-  "Youth Development": "Pendaftaran pengembangan karakter pemuda.",
-  "Social Movement": "Pendaftaran kegiatan sosial HTS.",
-  "Volunteer HTS": "Pendaftaran calon relawan HTS."
-};
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
 
-pilihanProgram.addEventListener("change", function() {
-  keterangan.textContent = deskripsiProgram[this.value] ||
-    "Pilih program untuk melihat keterangan pendaftaran.";
+menuBtn.addEventListener("click", () => {
+  navLinks.classList.toggle("active");
 });
 
-document.getElementById("formPendaftaran")
-.addEventListener("submit", async function(event) {
+document.querySelectorAll(".nav-links a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("active");
+  });
+});
+
+/* ===================================
+   REGISTRATION FORM
+=================================== */
+
+const form = document.getElementById("registrationForm");
+const message = document.getElementById("formMessage");
+const submitBtn = document.getElementById("submitBtn");
+
+form.addEventListener("submit", async function(event) {
   event.preventDefault();
 
-  const status = document.getElementById("statusPendaftaran");
-  status.textContent = "Mengirim pendaftaran...";
+  submitBtn.disabled = true;
+  submitBtn.textContent = "Mengirim...";
+  message.textContent = "";
 
-  const data = {
+  const formData = {
     nama: document.getElementById("nama").value.trim(),
     email: document.getElementById("email").value.trim(),
     whatsapp: document.getElementById("whatsapp").value.trim(),
-    program: pilihanProgram.value,
-    alasan: document.getElementById("alasan").value.trim()
+    program: document.getElementById("program").value,
+    alasan: document.getElementById("alasan").value.trim(),
+    status: "Menunggu"
   };
 
   try {
-    const { error } = await db
+    const { error } = await supabaseClient
       .from("pendaftaran_hts")
-      .insert([data]);
+      .insert([formData]);
 
     if (error) throw error;
 
-    status.textContent = "Pendaftaran berhasil dikirim!";
-    this.reset();
-    keterangan.textContent =
-      "Pilih program untuk melihat keterangan pendaftaran.";
+    message.style.color = "#62e6a5";
+    message.textContent =
+      "Pendaftaran berhasil dikirim. Terima kasih telah bergabung!";
+    
+    form.reset();
 
   } catch (error) {
-    console.error(error);
-    status.textContent =
-      "Pendaftaran gagal. Silakan coba kembali.";
+    console.error("Pendaftaran gagal:", error);
+
+    message.style.color = "#ff9292";
+    message.textContent =
+      "Pendaftaran belum berhasil. Silakan coba kembali.";
+
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = "Kirim Pendaftaran";
   }
 });
+
+/* ===================================
+   FOOTER YEAR
+=================================== */
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
 </script>
 
-
-<section class="hero" id="beranda">
-  <small>ILMU • KARAKTER • AKSI</small>
-  <h1>HEALING TALKS FOUNDATION</h1>
-  <h2>Mengubah Luka Menjadi Kekuatan.</h2>
-  <p>Menjadi ruang bertumbuh, berdampak, dan menginspirasi bagi generasi muda.</p>
-  <a class="btn" href="#program">Jelajahi Program</a>
-</section>
-
-<style>
-/* ===== PROFIL HTS ===== */
-#profil-hts {
-  background: #f7f8fc;
-  color: #172642;
-  padding: 75px 7%;
-  font-family: Arial, sans-serif;
-  line-height: 1.8;
-}
-
-#profil-hts .profil-container {
-  max-width: 1100px;
-  margin: auto;
-}
-
-#profil-hts .profil-label {
-  color: #b18a36;
-  font-weight: bold;
-  letter-spacing: 3px;
-  text-align: center;
-}
-
-#profil-hts h2 {
-  color: #102344;
-  font-size: 36px;
-  text-align: center;
-  margin: 8px 0 20px;
-}
-
-#profil-hts .profil-intro {
-  text-align: center;
-  max-width: 800px;
-  margin: 0 auto 45px;
-  color: #536078;
-}
-
-#profil-hts .profil-card {
-  background: white;
-  padding: 28px;
-  border-radius: 16px;
-  margin-bottom: 22px;
-  box-shadow: 0 5px 22px rgba(16,35,68,.06);
-  border: 1px solid #e8ebf2;
-}
-
-#profil-hts h3 {
-  color: #102344;
-  margin-top: 0;
-  font-size: 23px;
-}
-
-#profil-hts .profil-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
-}
-
-#profil-hts .profil-value {
-  background: #102344;
-  color: white;
-  border-radius: 14px;
-  padding: 25px;
-}
-
-#profil-hts .profil-value h3 {
-  color: #e2bd69;
-}
-
-#profil-hts .profil-list {
-  padding-left: 22px;
-}
-
-#profil-hts .profil-list li {
-  margin-bottom: 8px;
-}
-
-#profil-hts .profil-founder {
-  text-align: center;
-  background: #102344;
-  color: white;
-  padding: 35px 20px;
-  border-radius: 16px;
-}
-
-#profil-hts .profil-founder h3 {
-  color: #e2bd69;
-}
-
-#profil-hts .profil-note {
-  color: #65718a;
-  font-size: 13px;
-  margin-top: 20px;
-}
-
-@media(max-width:700px) {
-  #profil-hts {
-    padding: 55px 5%;
-  }
-  #profil-hts h2 {
-    font-size: 28px;
-  }
-  #profil-hts .profil-grid {
-    grid-template-columns: 1fr;
-  }
-}
-</style>
-
-<section id="profil-hts">
-  <div class="profil-container">
-
-    <div class="profil-label">TENTANG KAMI</div>
-    <h2>Mengenal Healing Talks Foundation</h2>
-
-    <p class="profil-intro">
-      Sebuah ruang bertumbuh bagi generasi muda untuk belajar,
-      membangun karakter, mengembangkan potensi, dan menghadirkan
-      dampak positif bagi masyarakat.
-    </p>
-
-    <div class="profil-card">
-      <h3>Siapa Kami?</h3>
-      <p>
-        Healing Talks Foundation (HTS) merupakan organisasi
-        kepemudaan yang berawal dari ruang berkumpul dan berdiskusi
-        anak muda pada tahun 2024. Berawal dari empat orang yang
-        memiliki semangat untuk berbagi pemikiran mengenai nilai
-        kehidupan, keagamaan, dan pengembangan diri.
-      </p>
-      <p>
-        Seiring berjalannya waktu, gagasan tersebut berkembang
-        menjadi sebuah gerakan yang lebih terarah melalui berbagai
-        kegiatan edukasi, keagamaan, pengembangan karakter, dan
-        aksi sosial.
-      </p>
-      <p>
-        HTS hadir sebagai ruang kolaborasi bagi generasi muda untuk
-        saling belajar, bertumbuh, bergerak, dan memberikan manfaat.
-      </p>
-    </div>
-
-    <div class="profil-grid">
-      <div class="profil-value">
-        <h3>Visi</h3>
-        <p>
-          Menjadi ruang bertumbuh, berdampak, dan menginspirasi.
-        </p>
-      </div>
-
-      <div class="profil-value">
-        <h3>Misi</h3>
-        <ul class="profil-list">
-          <li>Belajar.</li>
-          <li>Bertumbuh.</li>
-          <li>Bergerak.</li>
-          <li>Berdampak.</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="profil-card" style="margin-top:22px">
-      <h3>Tujuan Organisasi</h3>
-      <p>
-        Mencetak generasi yang sadar, berkembang, dan bermanfaat
-        melalui pendidikan, pembinaan karakter, pengembangan
-        potensi, serta kegiatan sosial yang berkelanjutan.
-      </p>
-    </div>
-
-    <div class="profil-card">
-      <h3>Nilai-Nilai HTS</h3>
-      <div class="profil-grid">
-        <div>
-          <strong>Ilmu</strong>
-          <p>Mengutamakan pembelajaran dan wawasan.</p>
-        </div>
-        <div>
-          <strong>Karakter</strong>
-          <p>Membangun sikap, integritas, dan tanggung jawab.</p>
-        </div>
-        <div>
-          <strong>Aksi</strong>
-          <p>Mewujudkan gagasan melalui tindakan nyata.</p>
-        </div>
-        <div>
-          <strong>Kolaborasi</strong>
-          <p>Mengembangkan potensi melalui kebersamaan.</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="profil-card">
-      <h3>Founder & CEO</h3>
-      <div class="profil-founder">
-        <h3>M. Rafi Ismail, C.PS., C.LTQ</h3>
-        <p>Founder / CEO</p>
-        <p>
-          Menginisiasi terbentuknya Healing Talks Foundation
-          sebagai ruang pembelajaran, pengembangan diri,
-          dan gerakan positif bagi generasi muda.
-        </p>
-      </div>
-    </div>
-
-    <div class="profil-card">
-      <h3>Struktur Kepengurusan</h3>
-      <p>
-        Pengelolaan kegiatan HTS dijalankan melalui kolaborasi
-        pengurus dan divisi sesuai tanggung jawab masing-masing.
-      </p>
-      <ul class="profil-list">
-        <li><strong>Ketua:</strong> Salsa Nur Alawiah</li>
-        <li><strong>Wakil Ketua:</strong> Ismi Nur Azmi</li>
-        <li><strong>Sekretaris:</strong> Natasya</li>
-        <li><strong>Bendahara:</strong> Khumaira Aprilia</li>
-        <li><strong>Media & Kreatif:</strong> Harfiah Nur Mahmudah</li>
-        <li><strong>Divisi Keagamaan:</strong> M. Iqram dan Adhan Zulmiansyah</li>
-        <li><strong>Divisi Humas:</strong> Ella Karina Putri</li>
-      </ul>
-      <p class="profil-note">
-        Susunan ini merupakan struktur operasional internal
-        organisasi dan dapat diperbarui melalui pengelolaan HTS.
-      </p>
-    </div>
-
-    <div class="profil-card" style="text-align:center">
-      <h3>Grow with Meaning.</h3>
-      <p><strong>Belajar • Bertumbuh • Bergerak • Berdampak</strong></p>
-      <p>
-        Mengubah Luka Menjadi Kekuatan.
-      </p>
-    </div>
-
-  </div>
-</section>
-
-<section id="tentang">
-  <h2 class="section-title">Tentang HTS</h2>
-  <p class="subtitle">Grow with Meaning.</p>
-  <div class="about">
-    <p>Healing Talks Foundation merupakan gerakan kepemudaan yang berupaya menghadirkan ruang belajar, bertumbuh, bergerak, dan berdampak melalui pendidikan, pengembangan karakter, serta kegiatan sosial.</p>
-    <div class="values">
-      <div class="value"><h3>Visi</h3><p>Menjadi ruang bertumbuh, berdampak, dan menginspirasi.</p></div>
-      <div class="value"><h3>Misi</h3><p>Belajar. Bertumbuh. Bergerak. Berdampak.</p></div>
-      <div class="value"><h3>Tujuan</h3><p>Mencetak generasi yang sadar, berkembang, dan bermanfaat.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="programs" id="program">
-  <h2 class="section-title">Program Kami</h2>
-  <p class="subtitle">Ruang untuk belajar dan berkembang bersama.</p>
-  <div class="values">
-    <div class="program"><h3>Fata Quran Academy</h3><p>Pembelajaran Al-Qur'an dan pengembangan kemampuan membaca.</p></div>
-    <div class="program"><h3>Sharing Time</h3><p>Ruang berbagi, diskusi, dan refleksi kehidupan.</p></div>
-    <div class="program"><h3>Kelas Bener Bareng</h3><p>Belajar bersama untuk meningkatkan pengetahuan dan keterampilan.</p></div>
-    <div class="program"><h3>Public Speaking</h3><p>Pengembangan kemampuan komunikasi dan kepercayaan diri.</p></div>
-    <div class="program"><h3>Youth Development</h3><p>Pengembangan karakter, kepemimpinan, dan potensi pemuda.</p></div>
-    <div class="program"><h3>Social Movement</h3><p>Gerakan kepedulian dan aksi nyata untuk masyarakat.</p></div>
-  </div>
-</section>
-
-<section id="kontak">
-  <h2 class="section-title">Terhubung dengan HTS</h2>
-  <p class="subtitle">Belajar • Bertumbuh • Bergerak • Berdampak</p>
-  <div style="text-align:center">
-    <p>Instagram: @media.hts</p>
-    <p>Healing Talks Foundation</p>
-  </div>
-</section>
-</main>
-
-<footer>
-  <p><span>HEALING TALKS FOUNDATION</span></p>
-  <p>Mengubah Luka Menjadi Kekuatan.</p>
-  <p>© 2026 HTS. All rights reserved.</p>
-</footer>
 </body>
 </html>
