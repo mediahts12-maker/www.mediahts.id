@@ -71,84 +71,79 @@ Akses Volunteer diberikan setelah persetujuan Admin.
 const SUPABASE_URL = "https://laahngaoctpslkwindfw.supabase.co";
 const SUPABASE_KEY = "sb_publishable_p1UevIMjRwZ7DXgF-FzsLg_9ffaZgMo";
 
-const db = supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 const form = document.getElementById("formVolunteer");
 const pesan = document.getElementById("pesan");
 const tombol = document.getElementById("tombol");
 
-function tampilPesan(teks,sukses=false){
- pesan.style.display="block";
- pesan.style.background=sukses?"#e7f8ed":"#fff0f0";
- pesan.style.color=sukses?"#176b35":"#a12626";
- pesan.textContent=teks;
+function tampilPesan(teks, sukses=false){
+  pesan.style.display = "block";
+  pesan.style.background = sukses ? "#e7f8ed" : "#fff0f0";
+  pesan.style.color = sukses ? "#176b35" : "#a12626";
+  pesan.textContent = teks;
 }
 
-form.addEventListener("submit",async function(e){
- e.preventDefault();
- tombol.disabled=true;
- tombol.textContent="MEMPROSES...";
+form.addEventListener("submit", async function(e){
+  e.preventDefault();
 
- const nama=document.getElementById("nama").value.trim();
- const email=document.getElementById("email").value.trim();
- const whatsapp=document.getElementById("whatsapp").value.trim();
- const instagram=document.getElementById("instagram").value.trim();
- const alasan=document.getElementById("alasan").value.trim();
- const password=document.getElementById("password").value;
- const konfirmasi=document.getElementById("konfirmasi").value;
+  tombol.disabled = true;
+  tombol.textContent = "MEMPROSES...";
 
- if(password!==konfirmasi){
-  tampilPesan("Konfirmasi password tidak sama.");
-  tombol.disabled=false;
-  tombol.textContent="DAFTAR VOLUNTEER";
-  return;
- }
+  const nama = document.getElementById("nama").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const whatsapp = document.getElementById("whatsapp").value.trim();
+  const instagram = document.getElementById("instagram").value.trim();
+  const alasan = document.getElementById("alasan").value.trim();
+  const password = document.getElementById("password").value;
+  const konfirmasi = document.getElementById("konfirmasi").value;
 
- let akunDibuat=false;
-
- try{
-  const {data,error}=await db.auth.signUp({
-   email,
-   password,
-   options:{
-    emailRedirectTo:window.location.origin+"/volunteer.html",
-    data:{nama}
-   }
-  });
-
-  if(error) throw error;
-  if(!data.user) throw new Error("Akun belum berhasil dibuat.");
-
-  akunDibuat=true;
-
-  const {error:insertError}=await db
-   .from("pendaftaran_volunteer")
-   .insert([{
-    user_id:data.user.id,
-    nama,
-    email,
-    whatsapp,
-    instagram,
-    alasan,
-    status:"Menunggu"
-   }]);
-
-  if(insertError){
-   throw new Error("Akun sudah dibuat, tetapi data pendaftaran belum tersimpan. Hubungi Admin HTS.");
+  if(password.length < 8){
+    tampilPesan("Password minimal 8 karakter.");
+    tombol.disabled = false;
+    tombol.textContent = "DAFTAR VOLUNTEER";
+    return;
   }
 
-  tampilPesan(
-   "Pendaftaran berhasil dikirim! Silakan verifikasi email jika diminta. Tunggu persetujuan Admin HTS.",
-   true
-  );
-  form.reset();
+  if(password !== konfirmasi){
+    tampilPesan("Konfirmasi password tidak sama.");
+    tombol.disabled = false;
+    tombol.textContent = "DAFTAR VOLUNTEER";
+    return;
+  }
 
- }catch(error){
-  tampilPesan((akunDibuat?"Akun sudah dibuat. ":"Pendaftaran gagal: ")+error.message);
- }finally{
-  tombol.disabled=false;
-  tombol.textContent="DAFTAR VOLUNTEER";
- }
+  try{
+    const {data, error} = await db.auth.signUp({
+      email,
+      password,
+      options:{
+        emailRedirectTo: window.location.origin + "/volunteer.html",
+        data:{
+          hts_volunteer: "true",
+          nama,
+          whatsapp,
+          instagram,
+          alasan
+        }
+      }
+    });
+
+    if(error) throw error;
+    if(!data.user) throw new Error("Akun belum berhasil dibuat.");
+
+    tampilPesan(
+      "Pendaftaran berhasil dikirim! Data kamu sedang menunggu pemeriksaan Admin HTS. Silakan verifikasi email jika diminta.",
+      true
+    );
+
+    form.reset();
+
+  }catch(error){
+    tampilPesan("Pendaftaran gagal: " + error.message);
+  }finally{
+    tombol.disabled = false;
+    tombol.textContent = "DAFTAR VOLUNTEER";
+  }
 });
 </script>
 </body>
