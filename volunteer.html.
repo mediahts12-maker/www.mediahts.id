@@ -28,37 +28,24 @@ button:disabled{opacity:.5}
 </style>
 </head>
 <body>
-
 <header>
 <h2>HTS VOLUNTEER</h2>
 <button id="logout" class="hidden">Keluar</button>
 </header>
-
 <main>
-
 <section id="login" class="card">
 <h1>Login Volunteer</h1>
 <p>Masuk menggunakan akun Volunteer HTS yang telah terdaftar.</p>
-
 <form id="loginForm">
 <label>Email</label>
 <input id="email" type="email" required placeholder="Email pendaftaran">
-
 <label>Password</label>
 <input id="password" type="password" required placeholder="Password akun">
-
-<button id="tombolLogin" type="submit" style="width:100%;margin-top:20px">
-MASUK
-</button>
+<button id="tombolLogin" type="submit" style="width:100%;margin-top:20px">MASUK</button>
 </form>
-
 <p id="pesan" role="status"></p>
-
-<p class="note">
-Belum memiliki akun? Silakan daftar melalui halaman pendaftaran Volunteer HTS.
-</p>
+<p class="note">Belum memiliki akun? Silakan daftar melalui halaman pendaftaran Volunteer HTS.</p>
 </section>
-
 <section id="dashboard" class="hidden">
 <div class="card">
 <h1>Dashboard Volunteer</h1>
@@ -67,29 +54,21 @@ Belum memiliki akun? Silakan daftar melalui halaman pendaftaran Volunteer HTS.
 <p>Peran: <strong>Volunteer</strong></p>
 <p class="note">Akses akun diberikan berdasarkan persetujuan Admin HTS.</p>
 </div>
-
 <div class="card">
 <h2>Hak Akses Kamu</h2>
 <div id="daftarIzin">Memuat hak akses...</div>
 </div>
 </section>
-
 </main>
-
 <script>
 const SUPABASE_URL = "https://laahngaoctpslkwindfw.supabase.co";
 const SUPABASE_KEY = "sb_publishable_p1UevIMjRwZ7DXgF-FzsLg_9ffaZgMo";
-
-const db = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
-
+const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const $ = id => document.getElementById(id);
 
-function tampilPesan(teks, sukses=false){
-  $("pesan").textContent = teks;
-  $("pesan").className = sukses ? "success" : "error";
+function tampilPesan(teks,sukses=false){
+  $("pesan").textContent=teks;
+  $("pesan").className=sukses?"success":"error";
 }
 
 function tampilLogin(){
@@ -100,14 +79,13 @@ function tampilLogin(){
 
 async function periksaVolunteer(){
   try{
-    const {data:{user},error:userError} = await db.auth.getUser();
-
-    if(userError || !user){
+    const {data:{user},error:userError}=await db.auth.getUser();
+    if(userError||!user){
       tampilLogin();
       return;
     }
 
-    const {data:profil,error} = await db
+    const {data:profil,error}=await db
       .from("profil_akses")
       .select("id,nama,peran")
       .eq("id",user.id)
@@ -115,11 +93,11 @@ async function periksaVolunteer(){
 
     if(error){
       tampilLogin();
-      tampilPesan("Gagal memeriksa akun: " + error.message);
+      tampilPesan("Gagal memeriksa akun: "+error.message);
       return;
     }
 
-    if(!profil || profil.peran !== "volunteer"){
+    if(!profil||profil.peran!=="volunteer"){
       await db.auth.signOut();
       tampilLogin();
       tampilPesan("Akses belum disetujui Admin HTS.");
@@ -129,51 +107,48 @@ async function periksaVolunteer(){
     $("login").classList.add("hidden");
     $("dashboard").classList.remove("hidden");
     $("logout").classList.remove("hidden");
-
-    $("namaVolunteer").textContent = profil.nama || "Volunteer HTS";
+    $("namaVolunteer").textContent=profil.nama||"Volunteer HTS";
 
     await muatHakAkses(user.id);
-
   }catch(error){
     tampilLogin();
-    tampilPesan("Terjadi kesalahan: " + error.message);
+    tampilPesan("Terjadi kesalahan: "+error.message);
   }
 }
 
 async function muatHakAkses(userId){
-  const wadah = $("daftarIzin");
+  const wadah=$("daftarIzin");
   wadah.replaceChildren();
 
-  const {data,error} = await db
+  const {data,error}=await db
     .from("izin_akses_hts")
     .select("fitur,boleh_lihat,boleh_tambah,boleh_edit,boleh_hapus")
     .eq("user_id",userId);
 
   if(error){
-    wadah.textContent =
-      "Hak akses belum dapat ditampilkan: " + error.message;
+    wadah.textContent="Hak akses belum dapat ditampilkan: "+error.message;
     return;
   }
 
-  if(!data || data.length === 0){
-    wadah.textContent = "Belum ada hak akses khusus yang diberikan Admin.";
+  if(!data||data.length===0){
+    wadah.textContent="Belum ada hak akses khusus yang diberikan Admin.";
     return;
   }
 
   data.forEach(item=>{
-    const box = document.createElement("div");
-    box.className = "item";
+    const box=document.createElement("div");
+    box.className="item";
 
-    const judul = document.createElement("strong");
-    judul.textContent = item.fitur;
+    const judul=document.createElement("strong");
+    judul.textContent=item.fitur;
     box.appendChild(judul);
 
-    const rincian = document.createElement("p");
-    rincian.textContent =
-      "Lihat: " + (item.boleh_lihat ? "Ya" : "Tidak") +
-      " | Tambah: " + (item.boleh_tambah ? "Ya" : "Tidak") +
-      " | Edit: " + (item.boleh_edit ? "Ya" : "Tidak") +
-      " | Hapus: " + (item.boleh_hapus ? "Ya" : "Tidak");
+    const rincian=document.createElement("p");
+    rincian.textContent=
+      "Lihat: "+(item.boleh_lihat?"Ya":"Tidak")+
+      " | Tambah: "+(item.boleh_tambah?"Ya":"Tidak")+
+      " | Edit: "+(item.boleh_edit?"Ya":"Tidak")+
+      " | Hapus: "+(item.boleh_hapus?"Ya":"Tidak");
 
     box.appendChild(rincian);
     wadah.appendChild(box);
@@ -183,25 +158,23 @@ async function muatHakAkses(userId){
 $("loginForm").addEventListener("submit",async e=>{
   e.preventDefault();
 
-  const tombol = $("tombolLogin");
-  tombol.disabled = true;
-  tombol.textContent = "MEMERIKSA...";
+  const tombol=$("tombolLogin");
+  tombol.disabled=true;
+  tombol.textContent="MEMERIKSA...";
 
   try{
-    const {error} = await db.auth.signInWithPassword({
-      email: $("email").value.trim(),
-      password: $("password").value
+    const {error}=await db.auth.signInWithPassword({
+      email:$("email").value.trim(),
+      password:$("password").value
     });
 
-    if(error) throw error;
-
+    if(error)throw error;
     await periksaVolunteer();
-
   }catch(error){
-    tampilPesan("Login gagal: " + error.message);
+    tampilPesan("Login gagal: "+error.message);
   }finally{
-    tombol.disabled = false;
-    tombol.textContent = "MASUK";
+    tombol.disabled=false;
+    tombol.textContent="MASUK";
   }
 });
 
