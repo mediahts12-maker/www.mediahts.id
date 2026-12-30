@@ -8,49 +8,26 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{
-  --navy:#07152e;
-  --navy2:#0d2145;
-  --blue:#2563eb;
-  --gold:#d6b46a;
-  --white:#fff;
-  --bg:#f3f6fc;
-  --text:#18243b;
-  --muted:#718096;
-  --border:#e5eaf2;
-  --green:#16865b;
-  --red:#d94343;
+  --navy:#07152e;--navy2:#0d2145;--blue:#2563eb;
+  --gold:#d6b46a;--white:#fff;--bg:#f3f6fc;
+  --text:#18243b;--muted:#718096;--border:#e5eaf2;
+  --green:#16865b;--red:#d94343
 }
 *{box-sizing:border-box}
 body{margin:0;font-family:Inter,Arial,sans-serif;background:var(--bg);color:var(--text)}
 button,input,select{font:inherit}
 button{cursor:pointer}
 .hidden{display:none!important}
-.login-wrap{
- min-height:100vh;display:grid;place-items:center;padding:20px;
- background:linear-gradient(135deg,#07152e,#102b57)
-}
-.login-card{
- width:100%;max-width:410px;background:white;padding:34px;
- border-radius:22px;box-shadow:0 20px 60px #0004
-}
-.logo{
- width:54px;height:54px;border-radius:16px;background:var(--navy);
- color:var(--gold);display:grid;place-items:center;font-weight:900;
- font-size:20px;margin-bottom:20px
-}
+.login-wrap{min-height:100vh;display:grid;place-items:center;padding:20px;background:linear-gradient(135deg,#07152e,#102b57)}
+.login-card{width:100%;max-width:410px;background:white;padding:34px;border-radius:22px;box-shadow:0 20px 60px #0004}
+.logo{width:54px;height:54px;border-radius:16px;background:var(--navy);color:var(--gold);display:grid;place-items:center;font-weight:900;font-size:20px;margin-bottom:20px}
 .login-card h1{margin:0 0 8px;font-size:25px}
 .login-card p{color:var(--muted);font-size:14px;line-height:1.6}
 .field{margin:16px 0}
 .field label{display:block;font-size:13px;font-weight:700;margin-bottom:8px}
-.field input,.toolbar input,.toolbar select{
- width:100%;padding:12px 14px;border:1px solid var(--border);
- border-radius:10px;background:white;outline:none
-}
-.field input:focus,.toolbar input:focus{border-color:var(--blue)}
-.btn{
- border:0;padding:11px 15px;border-radius:10px;font-weight:700;
- transition:.2s
-}
+.field input,.field select,.toolbar input,.toolbar select{width:100%;padding:12px 14px;border:1px solid var(--border);border-radius:10px;background:white;outline:none}
+.field input:focus,.field select:focus,.toolbar input:focus,.toolbar select:focus{border-color:var(--blue)}
+.btn{border:0;padding:11px 15px;border-radius:10px;font-weight:700;transition:.2s}
 .btn-primary{background:var(--blue);color:white}
 .btn-primary:hover{background:#174bc0}
 .btn-dark{background:var(--navy);color:white}
@@ -61,45 +38,25 @@ button{cursor:pointer}
 .login-card .btn{width:100%;margin-top:8px}
 .error{color:var(--red);font-size:13px;margin-top:12px}
 .layout{display:flex;min-height:100vh}
-.sidebar{
- width:255px;background:var(--navy);color:white;padding:24px 16px;
- display:flex;flex-direction:column;flex-shrink:0
-}
+.sidebar{width:255px;background:var(--navy);color:white;padding:24px 16px;display:flex;flex-direction:column;flex-shrink:0}
 .brand{display:flex;align-items:center;gap:12px;padding:0 10px 26px}
-.brand-icon{
- width:42px;height:42px;border-radius:13px;background:#17376d;
- color:var(--gold);display:grid;place-items:center;font-weight:900
-}
+.brand-icon{width:42px;height:42px;border-radius:13px;background:#17376d;color:var(--gold);display:grid;place-items:center;font-weight:900}
 .brand strong{font-size:14px;display:block}
 .brand small{color:#a8b8d2;font-size:11px}
 .nav-label{font-size:10px;color:#8095b8;font-weight:800;padding:15px 12px 8px;letter-spacing:1.5px}
-.nav-btn{
- width:100%;border:0;background:transparent;color:#c6d2e5;
- padding:12px;border-radius:10px;text-align:left;margin:3px 0;
- display:flex;gap:11px;align-items:center;font-size:13px
-}
+.nav-btn{width:100%;border:0;background:transparent;color:#c6d2e5;padding:12px;border-radius:10px;text-align:left;margin:3px 0;display:flex;gap:11px;align-items:center;font-size:13px}
 .nav-btn:hover,.nav-btn.active{background:#183565;color:white}
 .nav-btn.active{border-left:3px solid var(--gold)}
 .sidebar-bottom{margin-top:auto;padding:12px}
 .sidebar-bottom small{color:#94a8c7;line-height:1.6}
 .main{flex:1;min-width:0}
-.topbar{
- background:white;padding:17px 28px;border-bottom:1px solid var(--border);
- display:flex;justify-content:space-between;align-items:center;gap:15px
-}
+.topbar{background:white;padding:17px 28px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:15px}
 .topbar h2{font-size:18px;margin:0}
 .topbar small{color:var(--muted)}
-.user-chip{font-size:12px;background:#edf3ff;color:#1d4fa9;padding:9px 12px;border-radius:30px}
+.user-chip{font-size:12px;background:#edf3ff;color:#1d4fa9;padding:9px 12px;border-radius:30px;max-width:45%;overflow-wrap:anywhere}
 .content{padding:28px;max-width:1500px;margin:auto}
-.welcome{
- background:linear-gradient(115deg,#0a1b39,#17417d);
- color:white;padding:26px;border-radius:18px;margin-bottom:22px;
- position:relative;overflow:hidden
-}
-.welcome:after{
- content:"";position:absolute;width:220px;height:220px;border:35px solid #ffffff0c;
- border-radius:50%;right:-45px;top:-100px
-}
+.welcome{background:linear-gradient(115deg,#0a1b39,#17417d);color:white;padding:26px;border-radius:18px;margin-bottom:22px;position:relative;overflow:hidden}
+.welcome:after{content:"";position:absolute;width:220px;height:220px;border:35px solid #ffffff0c;border-radius:50%;right:-45px;top:-100px}
 .welcome h1{font-size:23px;margin:0 0 8px}
 .welcome p{color:#c5d5ee;font-size:13px;margin:0}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:22px}
@@ -126,55 +83,36 @@ td{vertical-align:middle}
 .actions{display:flex;gap:6px;flex-wrap:wrap}
 .actions button{padding:7px 9px;font-size:10px}
 .empty{text-align:center;color:var(--muted);padding:30px}
-.notice{padding:12px 14px;border-radius:10px;background:#eef4ff;color:#28529a;font-size:12px;margin-bottom:15px}
-.toast{
- position:fixed;right:20px;bottom:20px;background:#10264b;color:white;
- padding:13px 18px;border-radius:12px;box-shadow:0 8px 30px #0003;
- z-index:20;font-size:13px;max-width:90%
-}
-.mobile-menu{display:none}
-@media(max-width:900px){
- .sidebar{width:215px}
- .stats{grid-template-columns:repeat(2,1fr)}
- .content{padding:18px}
-}
+.notice{padding:12px 14px;border-radius:10px;background:#eef4ff;color:#28529a;font-size:12px;margin-bottom:15px;line-height:1.6}
+.toast{position:fixed;right:20px;bottom:20px;background:#10264b;color:white;padding:13px 18px;border-radius:12px;box-shadow:0 8px 30px #0003;z-index:20;font-size:13px;max-width:90%}
+.permission-check{width:18px;height:18px;accent-color:var(--blue)}
+@media(max-width:900px){.sidebar{width:215px}.stats{grid-template-columns:repeat(2,1fr)}.content{padding:18px}}
 @media(max-width:650px){
- .layout{display:block}
- .sidebar{width:100%;padding:12px;display:block}
- .brand{padding:5px 8px 12px}
- .nav-label,.sidebar-bottom{display:none}
- .nav-list{display:flex;overflow-x:auto;gap:5px}
- .nav-btn{white-space:nowrap;width:auto;padding:10px;font-size:11px}
- .topbar{padding:13px 16px}
- .topbar h2{font-size:15px}
- .content{padding:14px}
- .stats{gap:9px}
- .stat{padding:14px}
- .stat-number{font-size:22px}
- .welcome{padding:20px}
- .welcome h1{font-size:20px}
- .toolbar input{width:100%}
- .toolbar{width:100%}
- .toolbar select{flex:1}
+ .layout{display:block}.sidebar{width:100%;padding:12px;display:block}
+ .brand{padding:5px 8px 12px}.nav-label{display:none}
+ .sidebar-bottom{display:block;padding:8px 5px 2px}
+ .sidebar-bottom small{display:none}
+ .sidebar-bottom button{width:auto!important;margin-top:5px!important;padding:8px 12px}
+ .nav-list{display:flex;overflow-x:auto;gap:5px;padding-bottom:4px}
+ .nav-btn{white-space:nowrap;width:auto;flex:0 0 auto;padding:10px;font-size:11px}
+ .topbar{padding:13px 16px}.topbar h2{font-size:15px}
+ .content{padding:14px}.stats{gap:9px}
+ .stat{padding:14px}.stat-number{font-size:22px}
+ .welcome{padding:20px}.welcome h1{font-size:20px}
+ .toolbar input{width:100%}.toolbar{width:100%}
+ .toolbar select{flex:1}.user-chip{font-size:10px;padding:7px 9px}
 }
 </style>
 </head>
 <body>
-
 <section class="login-wrap" id="loginView">
  <div class="login-card">
   <div class="logo">HTS</div>
   <h1>Admin Dashboard</h1>
   <p>Healing Talks Foundation<br>Silakan masuk menggunakan akun Admin.</p>
   <form id="loginForm">
-   <div class="field">
-    <label>Email</label>
-    <input id="email" type="email" required autocomplete="username" placeholder="Email admin">
-   </div>
-   <div class="field">
-    <label>Password</label>
-    <input id="password" type="password" required autocomplete="current-password" placeholder="Password">
-   </div>
+   <div class="field"><label>Email</label><input id="email" type="email" required autocomplete="username" placeholder="Email admin"></div>
+   <div class="field"><label>Password</label><input id="password" type="password" required autocomplete="current-password" placeholder="Password"></div>
    <button class="btn btn-primary" id="loginBtn">Masuk Dashboard</button>
    <div class="error" id="loginError"></div>
   </form>
@@ -183,34 +121,27 @@ td{vertical-align:middle}
 
 <div class="layout hidden" id="appView">
  <aside class="sidebar">
-  <div class="brand">
-   <div class="brand-icon">HTS</div>
-   <div><strong>HEALING TALKS</strong><small>FOUNDATION ADMIN</small></div>
-  </div>
+  <div class="brand"><div class="brand-icon">HTS</div><div><strong>HEALING TALKS</strong><small>FOUNDATION ADMIN</small></div></div>
   <div class="nav-label">MENU UTAMA</div>
   <div class="nav-list">
    <button class="nav-btn active" data-page="dashboard">⌂ Dashboard</button>
    <button class="nav-btn" data-page="pendaftaran">▤ Pendaftaran Program</button>
    <button class="nav-btn" data-page="volunteer">♧ Pendaftaran Volunteer</button>
+   <button class="nav-btn" data-page="hakakses">⚙ Hak Akses Volunteer</button>
   </div>
   <div class="sidebar-bottom">
    <small>Healing Talks Foundation<br>“Mengubah Luka Menjadi Kekuatan.”</small>
    <button class="btn btn-light" id="logoutBtn" style="width:100%;margin-top:15px">Keluar Akun</button>
   </div>
  </aside>
-
  <main class="main">
   <header class="topbar">
    <div><h2 id="pageTitle">Dashboard</h2><small>Panel Pengelolaan Yayasan</small></div>
    <div class="user-chip" id="adminEmail">Admin</div>
   </header>
-
   <div class="content">
    <section id="page-dashboard">
-    <div class="welcome">
-     <h1>Selamat Datang, Admin!</h1>
-     <p>Kelola pendaftaran program dan relawan Healing Talks Foundation.</p>
-    </div>
+    <div class="welcome"><h1>Selamat Datang, Admin!</h1><p>Kelola pendaftaran program dan relawan Healing Talks Foundation.</p></div>
     <div class="stats">
      <div class="stat"><span class="stat-icon">▤</span><div class="stat-label">Total Pendaftar Program</div><div class="stat-number" id="totalProgram">0</div></div>
      <div class="stat"><span class="stat-icon">◷</span><div class="stat-label">Menunggu</div><div class="stat-number" id="totalPending">0</div></div>
@@ -219,44 +150,35 @@ td{vertical-align:middle}
     </div>
     <div class="panel">
      <div class="panel-head"><h3>Pendaftaran Terbaru</h3><button class="btn btn-light" onclick="loadAll()">↻ Muat Ulang</button></div>
-     <div class="table-wrap"><table>
-      <thead><tr><th>Nama</th><th>Program</th><th>Email</th><th>Status</th><th>Tanggal</th></tr></thead>
-      <tbody id="recentRows"><tr><td colspan="5" class="empty">Memuat data...</td></tr></tbody>
-     </table></div>
+     <div class="table-wrap"><table><thead><tr><th>Nama</th><th>Program</th><th>Email</th><th>Status</th><th>Tanggal</th></tr></thead><tbody id="recentRows"><tr><td colspan="5" class="empty">Memuat data...</td></tr></tbody></table></div>
     </div>
    </section>
 
    <section id="page-pendaftaran" class="hidden">
     <div class="panel">
-     <div class="panel-head">
-      <h3>Data Pendaftaran Program</h3>
-      <div class="toolbar">
-       <input id="searchProgram" placeholder="Cari nama, email, program...">
-       <select id="filterProgram">
-        <option value="">Semua Status</option>
-        <option>Menunggu</option><option>Diterima</option><option>Ditolak</option>
-       </select>
-       <button class="btn btn-light" onclick="loadPrograms()">↻</button>
-      </div>
-     </div>
-     <div class="table-wrap"><table>
-      <thead><tr><th>Nama</th><th>Email</th><th>WhatsApp</th><th>Program</th><th>Status</th><th>Tanggal</th><th>Aksi</th></tr></thead>
-      <tbody id="programRows"><tr><td colspan="7" class="empty">Memuat data...</td></tr></tbody>
-     </table></div>
+     <div class="panel-head"><h3>Data Pendaftaran Program</h3><div class="toolbar">
+      <input id="searchProgram" placeholder="Cari nama, email, program...">
+      <select id="filterProgram"><option value="">Semua Status</option><option>Menunggu</option><option>Diterima</option><option>Ditolak</option></select>
+      <button class="btn btn-light" onclick="loadPrograms()">↻</button>
+     </div></div>
+     <div class="table-wrap"><table><thead><tr><th>Nama</th><th>Email</th><th>WhatsApp</th><th>Program</th><th>Status</th><th>Tanggal</th><th>Aksi</th></tr></thead><tbody id="programRows"><tr><td colspan="7" class="empty">Memuat data...</td></tr></tbody></table></div>
     </div>
    </section>
 
    <section id="page-volunteer" class="hidden">
     <div class="panel">
-     <div class="panel-head">
-      <h3>Pendaftaran Volunteer</h3>
-      <button class="btn btn-light" onclick="loadVolunteers()">↻ Muat Ulang</button>
-     </div>
-     <div class="notice">Persetujuan volunteer menggunakan fungsi database <b>proses_pendaftaran_volunteer</b>. Persetujuan ini juga memberikan role Volunteer sesuai sistem yang sudah tersedia.</div>
-     <div class="table-wrap"><table>
-      <thead><tr><th>Nama</th><th>Email</th><th>Status</th><th>Tanggal</th><th>Aksi</th></tr></thead>
-      <tbody id="volunteerRows"><tr><td colspan="5" class="empty">Memuat data...</td></tr></tbody>
-     </table></div>
+     <div class="panel-head"><h3>Pendaftaran Volunteer</h3><button class="btn btn-light" onclick="loadVolunteers()">↻ Muat Ulang</button></div>
+     <div class="notice">Persetujuan volunteer menggunakan fungsi database <b>proses_pendaftaran_volunteer</b>. Persetujuan memberikan role Volunteer sesuai sistem yang sudah tersedia.</div>
+     <div class="table-wrap"><table><thead><tr><th>Nama</th><th>Email</th><th>Status</th><th>Tanggal</th><th>Aksi</th></tr></thead><tbody id="volunteerRows"><tr><td colspan="5" class="empty">Memuat data...</td></tr></tbody></table></div>
+    </div>
+   </section>
+
+   <section id="page-hakakses" class="hidden">
+    <div class="panel">
+     <div class="panel-head"><h3>Pengaturan Hak Akses Volunteer</h3><button class="btn btn-light" onclick="loadAccess()">↻ Muat Ulang</button></div>
+     <div class="notice">Atur izin setiap Volunteer berdasarkan fitur yang terdaftar. Perubahan disimpan ke tabel <b>izin_akses_hts</b>.</div>
+     <div class="field"><label for="accessVolunteer">Pilih Volunteer</label><select id="accessVolunteer" style="width:100%;padding:12px;border:1px solid var(--border);border-radius:10px"><option value="">Memuat akun Volunteer...</option></select></div>
+     <div class="table-wrap"><table style="min-width:760px"><thead><tr><th>Fitur</th><th>Lihat</th><th>Tambah</th><th>Edit</th><th>Hapus</th><th>Aksi</th></tr></thead><tbody id="accessRows"><tr><td colspan="6" class="empty">Pilih akun Volunteer.</td></tr></tbody></table></div>
     </div>
    </section>
   </div>
@@ -265,143 +187,107 @@ td{vertical-align:middle}
 <div id="toast" class="toast hidden"></div>
 
 <script>
-const SUPABASE_URL = "https://laahngaoctpslkwindfw.supabase.co";
-const SUPABASE_KEY = "sb_publishable_p1UevIMjRwZ7DXgF-FzsLg_9ffaZgMo";
-const db = supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const SUPABASE_URL="https://laahngaoctpslkwindfw.supabase.co";
+const SUPABASE_KEY="sb_publishable_p1UevIMjRwZ7DXgF-FzsLg_9ffaZgMo";
+const db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-let currentUser = null;
-let programData = [];
-let volunteerData = [];
-
-const $ = id => document.getElementById(id);
+let currentUser=null,programData=[],volunteerData=[];
+let accessVolunteers=[],accessFeatures=[],accessPermissions=[];
+const $=id=>document.getElementById(id);
 
 function notify(message){
- const t=$("toast");
- t.textContent=message;
- t.classList.remove("hidden");
- setTimeout(()=>t.classList.add("hidden"),3500);
+ const t=$("toast");t.textContent=message;t.classList.remove("hidden");
+ clearTimeout(notify.timer);notify.timer=setTimeout(()=>t.classList.add("hidden"),3500);
 }
 function escapeHTML(value){
- return String(value ?? "").replace(/[&<>"']/g,c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[c]));
+ return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
 function dateText(value){
- if(!value)return "-";
- const d=new Date(value);
- return isNaN(d)? "-":d.toLocaleDateString("id-ID");
+ if(!value)return "-";const d=new Date(value);
+ return isNaN(d.getTime())?"-":d.toLocaleDateString("id-ID");
 }
 function badge(status){
- const s=String(status||"Menunggu");
- let cls="pending";
+ const s=String(status||"Menunggu");let cls="pending";
  if(["Diterima","Disetujui"].includes(s))cls="accepted";
- if(["Ditolak","Ditolak"].includes(s))cls="rejected";
+ if(s==="Ditolak")cls="rejected";
  return `<span class="badge ${cls}">${escapeHTML(s)}</span>`;
 }
 
 $("loginForm").addEventListener("submit",async e=>{
- e.preventDefault();
- $("loginError").textContent="";
- $("loginBtn").disabled=true;
- $("loginBtn").textContent="Memeriksa...";
+ e.preventDefault();$("loginError").textContent="";
+ $("loginBtn").disabled=true;$("loginBtn").textContent="Memeriksa...";
  try{
   const {data,error}=await db.auth.signInWithPassword({
-   email:$("email").value.trim(),
-   password:$("password").value
+   email:$("email").value.trim(),password:$("password").value
   });
-  if(error)throw error;
-  await verifyAdmin(data.user);
+  if(error)throw error;await verifyAdmin(data.user);
  }catch(err){
   $("loginError").textContent=err.message||"Login gagal.";
   await db.auth.signOut();
  }finally{
-  $("loginBtn").disabled=false;
-  $("loginBtn").textContent="Masuk Dashboard";
+  $("loginBtn").disabled=false;$("loginBtn").textContent="Masuk Dashboard";
  }
 });
 
 async function verifyAdmin(user){
- const {data,error}=await db.from("profil_akses")
-  .select("nama,peran").eq("id",user.id).maybeSingle();
+ const {data,error}=await db.from("profil_akses").select("nama,peran").eq("id",user.id).maybeSingle();
  if(error)throw error;
- if(!data || data.peran!=="admin"){
-  await db.auth.signOut();
-  throw new Error("Akun ini tidak memiliki akses Admin.");
+ if(!data||data.peran!=="admin"){
+  await db.auth.signOut();throw new Error("Akun ini tidak memiliki akses Admin.");
  }
- currentUser=user;
- $("adminEmail").textContent=data.nama||user.email;
- $("loginView").classList.add("hidden");
- $("appView").classList.remove("hidden");
+ currentUser=user;$("adminEmail").textContent=data.nama||user.email;
+ $("loginView").classList.add("hidden");$("appView").classList.remove("hidden");
  await loadAll();
 }
-
 async function checkSession(){
  const {data,error}=await db.auth.getSession();
- if(error || !data.session)return;
- try{await verifyAdmin(data.session.user)}
- catch(e){console.error(e)}
+ if(error||!data.session)return;
+ try{await verifyAdmin(data.session.user);}catch(err){console.error(err);}
 }
 $("logoutBtn").addEventListener("click",async()=>{
- await db.auth.signOut();
+ const {error}=await db.auth.signOut();
+ if(error){notify("Gagal keluar: "+error.message);return;}
  location.reload();
 });
 
-document.querySelectorAll(".nav-btn").forEach(btn=>{
- btn.addEventListener("click",()=>{
-  document.querySelectorAll(".nav-btn").forEach(b=>b.classList.remove("active"));
-  btn.classList.add("active");
-  const page=btn.dataset.page;
-  ["dashboard","pendaftaran","volunteer"].forEach(p=>{
-   $("page-"+p).classList.toggle("hidden",p!==page);
-  });
-  $("pageTitle").textContent={
-   dashboard:"Dashboard",
-   pendaftaran:"Pendaftaran Program",
-   volunteer:"Pendaftaran Volunteer"
-  }[page];
- });
-});
+function showPage(page){
+ const titles={dashboard:"Dashboard",pendaftaran:"Pendaftaran Program",volunteer:"Pendaftaran Volunteer",hakakses:"Hak Akses Volunteer"};
+ document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+ Object.keys(titles).forEach(p=>$("page-"+p).classList.toggle("hidden",p!==page));
+ $("pageTitle").textContent=titles[page]||"Dashboard";
+ if(page==="hakakses")loadAccess();
+}
+document.querySelectorAll(".nav-btn").forEach(btn=>btn.addEventListener("click",()=>showPage(btn.dataset.page)));
 
 async function loadAll(){
  await Promise.all([loadPrograms(),loadVolunteers()]);
- updateStats();
- renderRecent();
+ updateStats();renderRecent();
 }
 async function loadPrograms(){
  $("programRows").innerHTML='<tr><td colspan="7" class="empty">Memuat data...</td></tr>';
- const {data,error}=await db.from("pendaftaran_hts")
-  .select("*").order("created_at",{ascending:false});
+ const {data,error}=await db.from("pendaftaran_hts").select("*").order("created_at",{ascending:false});
  if(error){
   $("programRows").innerHTML=`<tr><td colspan="7" class="empty">${escapeHTML(error.message)}</td></tr>`;
-  notify("Gagal memuat pendaftaran program.");
-  return;
+  notify("Gagal memuat pendaftaran program: "+error.message);return;
  }
- programData=data||[];
- renderPrograms();
- updateStats();
- renderRecent();
+ programData=data||[];renderPrograms();updateStats();renderRecent();
 }
 function renderPrograms(){
- const q=$("searchProgram").value.toLowerCase();
+ const q=$("searchProgram").value.trim().toLowerCase();
  const status=$("filterProgram").value;
  const rows=programData.filter(x=>{
   const searchable=[x.nama,x.email,x.program,x.whatsapp].join(" ").toLowerCase();
   return searchable.includes(q)&&(!status||x.status===status);
  });
- $("programRows").innerHTML=rows.length?rows.map(x=>`
-  <tr>
-   <td><b>${escapeHTML(x.nama)}</b></td>
-   <td>${escapeHTML(x.email)}</td>
-   <td>${escapeHTML(x.whatsapp)}</td>
-   <td>${escapeHTML(x.program)}</td>
-   <td>${badge(x.status)}</td>
-   <td>${dateText(x.created_at)}</td>
-   <td><div class="actions">
-    <button class="btn btn-success" onclick="changeProgramStatus(${Number(x.id)},'Diterima')">Terima</button>
-    <button class="btn btn-danger" onclick="changeProgramStatus(${Number(x.id)},'Ditolak')">Tolak</button>
-    <button class="btn btn-light" onclick="deleteProgram(${Number(x.id)})">Hapus</button>
-   </div></td>
-  </tr>`).join(""):'<tr><td colspan="7" class="empty">Belum ada data pendaftaran.</td></tr>';
+ $("programRows").innerHTML=rows.length?rows.map(x=>`<tr>
+  <td><b>${escapeHTML(x.nama)}</b></td><td>${escapeHTML(x.email)}</td>
+  <td>${escapeHTML(x.whatsapp)}</td><td>${escapeHTML(x.program)}</td>
+  <td>${badge(x.status)}</td><td>${dateText(x.created_at)}</td>
+  <td><div class="actions">
+   <button class="btn btn-success" onclick="changeProgramStatus(${Number(x.id)},'Diterima')">Terima</button>
+   <button class="btn btn-danger" onclick="changeProgramStatus(${Number(x.id)},'Ditolak')">Tolak</button>
+   <button class="btn btn-light" onclick="deleteProgram(${Number(x.id)})">Hapus</button>
+  </div></td></tr>`).join(""):'<tr><td colspan="7" class="empty">Belum ada data pendaftaran.</td></tr>';
 }
 $("searchProgram").addEventListener("input",renderPrograms);
 $("filterProgram").addEventListener("change",renderPrograms);
@@ -409,58 +295,39 @@ $("filterProgram").addEventListener("change",renderPrograms);
 async function changeProgramStatus(id,status){
  if(!confirm(`Ubah status pendaftaran menjadi ${status}?`))return;
  const {error}=await db.from("pendaftaran_hts").update({status}).eq("id",id);
- if(error){notify("Gagal: "+error.message);return}
- notify("Status pendaftaran berhasil diperbarui.");
- await loadPrograms();
+ if(error){notify("Gagal memperbarui status: "+error.message);return;}
+ notify("Status pendaftaran berhasil diperbarui.");await loadPrograms();
 }
 async function deleteProgram(id){
  if(!confirm("Yakin ingin menghapus data pendaftaran ini?"))return;
  const {error}=await db.from("pendaftaran_hts").delete().eq("id",id);
- if(error){notify("Gagal menghapus: "+error.message);return}
- notify("Data berhasil dihapus.");
- await loadPrograms();
+ if(error){notify("Gagal menghapus: "+error.message);return;}
+ notify("Data berhasil dihapus.");await loadPrograms();
 }
 
 async function loadVolunteers(){
  $("volunteerRows").innerHTML='<tr><td colspan="5" class="empty">Memuat data...</td></tr>';
- const {data,error}=await db.from("pendaftaran_volunteer")
-  .select("*").order("created_at",{ascending:false});
+ const {data,error}=await db.from("pendaftaran_volunteer").select("*").order("created_at",{ascending:false});
  if(error){
   $("volunteerRows").innerHTML=`<tr><td colspan="5" class="empty">${escapeHTML(error.message)}</td></tr>`;
-  notify("Gagal memuat data volunteer.");
-  volunteerData=[];
-  updateStats();
-  return;
+  notify("Gagal memuat data volunteer: "+error.message);volunteerData=[];updateStats();return;
  }
- volunteerData=data||[];
- renderVolunteers();
- updateStats();
+ volunteerData=data||[];renderVolunteers();updateStats();
 }
 function renderVolunteers(){
- $("volunteerRows").innerHTML=volunteerData.length?volunteerData.map(x=>{
-  const name=x.nama||x.name||"-";
-  const email=x.email||"-";
-  const status=x.status||"Menunggu";
-  return `<tr>
-   <td><b>${escapeHTML(name)}</b></td>
-   <td>${escapeHTML(email)}</td>
-   <td>${badge(status)}</td>
-   <td>${dateText(x.created_at)}</td>
-   <td><div class="actions">
-    <button class="btn btn-success" onclick="processVolunteer('${escapeHTML(x.id)}','Disetujui')">Setujui</button>
-    <button class="btn btn-danger" onclick="processVolunteer('${escapeHTML(x.id)}','Ditolak')">Tolak</button>
-   </div></td>
-  </tr>`;
- }).join(""):'<tr><td colspan="5" class="empty">Belum ada pendaftaran volunteer.</td></tr>';
+ $("volunteerRows").innerHTML=volunteerData.length?volunteerData.map(x=>`
+  <tr><td><b>${escapeHTML(x.nama||x.name||"-")}</b></td>
+  <td>${escapeHTML(x.email||"-")}</td><td>${badge(x.status||"Menunggu")}</td>
+  <td>${dateText(x.created_at)}</td><td><div class="actions">
+   <button class="btn btn-success" onclick="processVolunteer('${escapeHTML(x.id)}','Disetujui')">Setujui</button>
+   <button class="btn btn-danger" onclick="processVolunteer('${escapeHTML(x.id)}','Ditolak')">Tolak</button>
+  </div></td></tr>`).join(""):'<tr><td colspan="5" class="empty">Belum ada pendaftaran volunteer.</td></tr>';
 }
 async function processVolunteer(id,status){
  if(!confirm(`Anda yakin ingin ${status.toLowerCase()} pendaftaran volunteer ini?`))return;
- const {error}=await db.rpc("proses_pendaftaran_volunteer",{
-  p_id:id,p_status:status
- });
- if(error){notify("Gagal memproses: "+error.message);return}
- notify("Pendaftaran volunteer berhasil diproses.");
- await loadVolunteers();
+ const {error}=await db.rpc("proses_pendaftaran_volunteer",{p_id:id,p_status:status});
+ if(error){notify("Gagal memproses volunteer: "+error.message);return;}
+ notify("Pendaftaran volunteer berhasil diproses.");await loadVolunteers();
 }
 
 function updateStats(){
@@ -471,15 +338,94 @@ function updateStats(){
 }
 function renderRecent(){
  const rows=programData.slice(0,6);
- $("recentRows").innerHTML=rows.length?rows.map(x=>`
-  <tr><td><b>${escapeHTML(x.nama)}</b></td>
-  <td>${escapeHTML(x.program)}</td>
-  <td>${escapeHTML(x.email)}</td>
-  <td>${badge(x.status)}</td>
-  <td>${dateText(x.created_at)}</td></tr>
- `).join(""):'<tr><td colspan="5" class="empty">Belum ada pendaftaran.</td></tr>';
+ $("recentRows").innerHTML=rows.length?rows.map(x=>`<tr>
+  <td><b>${escapeHTML(x.nama)}</b></td><td>${escapeHTML(x.program)}</td>
+  <td>${escapeHTML(x.email)}</td><td>${badge(x.status)}</td>
+  <td>${dateText(x.created_at)}</td></tr>`).join(""):'<tr><td colspan="5" class="empty">Belum ada pendaftaran.</td></tr>';
 }
 
+async function loadAccess(){
+ const select=$("accessVolunteer");
+ select.innerHTML='<option value="">Memuat akun Volunteer...</option>';
+ $("accessRows").innerHTML='<tr><td colspan="6" class="empty">Memuat data fitur...</td></tr>';
+ const [vol,features]=await Promise.all([
+  db.from("profil_akses").select("id,nama,peran").eq("peran","volunteer").order("nama"),
+  db.from("daftar_fitur_hts").select("kode,nama,keterangan").order("nama")
+ ]);
+ if(vol.error||features.error){
+  const message=(vol.error||features.error).message;
+  select.innerHTML='<option value="">Gagal memuat data</option>';
+  $("accessRows").innerHTML=`<tr><td colspan="6" class="empty">${escapeHTML(message)}</td></tr>`;
+  notify("Gagal memuat hak akses: "+message);return;
+ }
+ accessVolunteers=vol.data||[];accessFeatures=features.data||[];
+ select.innerHTML='<option value="">-- Pilih Volunteer --</option>'+
+  accessVolunteers.map(v=>`<option value="${escapeHTML(v.id)}">${escapeHTML(v.nama||"Volunteer")} · ${escapeHTML(v.id.slice(0,8))}</option>`).join("");
+ if(!accessVolunteers.length){
+  select.innerHTML='<option value="">Belum ada Volunteer yang disetujui</option>';
+  $("accessRows").innerHTML='<tr><td colspan="6" class="empty">Belum ada akun Volunteer yang disetujui.</td></tr>';return;
+ }
+ if(!accessFeatures.length){
+  $("accessRows").innerHTML='<tr><td colspan="6" class="empty">Belum ada fitur di daftar_fitur_hts.</td></tr>';return;
+ }
+ $("accessRows").innerHTML='<tr><td colspan="6" class="empty">Pilih akun Volunteer untuk melihat izinnya.</td></tr>';
+}
+$("accessVolunteer").addEventListener("change",loadPermissions);
+
+async function loadPermissions(){
+ const userId=$("accessVolunteer").value;
+ if(!userId){$("accessRows").innerHTML='<tr><td colspan="6" class="empty">Pilih akun Volunteer.</td></tr>';return;}
+ $("accessRows").innerHTML='<tr><td colspan="6" class="empty">Memuat izin...</td></tr>';
+ const {data,error}=await db.from("izin_akses_hts").select("*").eq("user_id",userId);
+ if(error){
+  $("accessRows").innerHTML=`<tr><td colspan="6" class="empty">${escapeHTML(error.message)}</td></tr>`;
+  notify("Gagal membaca izin: "+error.message);return;
+ }
+ accessPermissions=data||[];renderAccessRows();
+}
+function renderAccessRows(){
+ if(!accessFeatures.length){$("accessRows").innerHTML='<tr><td colspan="6" class="empty">Belum ada fitur.</td></tr>';return;}
+ $("accessRows").innerHTML=accessFeatures.map(f=>{
+  const p=accessPermissions.find(x=>x.fitur===f.kode);
+  const checked=k=>p?.[k]===true?"checked":"";
+  return `<tr data-feature-row="${escapeHTML(f.kode)}">
+   <td><b>${escapeHTML(f.nama)}</b><br><small>${escapeHTML(f.keterangan||f.kode)}</small></td>
+   <td><input class="permission-check" type="checkbox" data-key="boleh_lihat" ${checked("boleh_lihat")}></td>
+   <td><input class="permission-check" type="checkbox" data-key="boleh_tambah" ${checked("boleh_tambah")}></td>
+   <td><input class="permission-check" type="checkbox" data-key="boleh_edit" ${checked("boleh_edit")}></td>
+   <td><input class="permission-check" type="checkbox" data-key="boleh_hapus" ${checked("boleh_hapus")}></td>
+   <td><button class="btn btn-primary" data-action="save-permission" data-feature="${escapeHTML(f.kode)}">Simpan</button></td>
+  </tr>`;
+ }).join("");
+}
+$("accessRows").addEventListener("click",e=>{
+ const button=e.target.closest('button[data-action="save-permission"]');
+ if(button)savePermission($("accessVolunteer").value,button.dataset.feature,button);
+});
+async function savePermission(userId,feature,button){
+ if(!userId||!feature)return;
+ const row=[...document.querySelectorAll("#accessRows tr[data-feature-row]")].find(r=>r.dataset.featureRow===feature);
+ if(!row)return;
+ const permission={};
+ ["boleh_lihat","boleh_tambah","boleh_edit","boleh_hapus"].forEach(k=>{
+  permission[k]=row.querySelector(`[data-key="${k}"]`).checked;
+ });
+ button.disabled=true;button.textContent="Menyimpan...";
+ try{
+  const {data:existing,error:findError}=await db.from("izin_akses_hts").select("id")
+   .eq("user_id",userId).eq("fitur",feature).order("id",{ascending:true}).limit(1);
+  if(findError)throw findError;
+  let result;
+  if(existing&&existing.length){
+   result=await db.from("izin_akses_hts").update({...permission,diberikan_oleh:currentUser.id}).eq("id",existing[0].id);
+  }else{
+   result=await db.from("izin_akses_hts").insert({user_id:userId,fitur:feature,...permission,diberikan_oleh:currentUser.id});
+  }
+  if(result.error)throw result.error;
+  notify("Hak akses berhasil disimpan.");await loadPermissions();
+ }catch(err){notify("Gagal menyimpan hak akses: "+err.message);}
+ finally{button.disabled=false;button.textContent="Simpan";}
+}
 checkSession();
 </script>
 </body>
